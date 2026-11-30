@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GE Elect 3 Digital Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   CSS PART A: COLORS, FONTS, AND BASIC SETTINGS
+   (Change colors and fonts here)
+   ========================================================================== */
+:root{
+  --leaf:#0038a8; --leaf-dark:#00205b; --banana:#fcd116; --sea:#0038a8; --rose:#ce1126;
+  --paper:#fbfcff; --card:#fff; --ink:#101828; --muted:#4a5578; --line:#d6dcec;
+  --accent:var(--banana);
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.7;color:var(--ink);background:var(--paper);padding-bottom:4.5rem}
+a{color:var(--leaf)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;color:var(--leaf-dark)}
+p{max-width:68ch;margin-bottom:1rem}
+[contenteditable]{border-radius:3px;cursor:text}
+[contenteditable]:hover{background:rgba(252,209,22,.22)}
+[contenteditable]:focus{background:rgba(252,209,22,.32);outline:2px solid var(--leaf)}
+
+/* ==========================================================================
+   CSS PART B: TOP NAVIGATION MENU
+   ========================================================================== */
+.nav{position:sticky;top:0;z-index:20;background:var(--leaf-dark);display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding:.8rem 5vw}
+.nav a{color:#fff;text-decoration:none;font-family:var(--head);font-weight:500;font-size:.95rem;padding:.2rem 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--banana)}
+
+/* ==========================================================================
+   CSS PART C: HERO (BIG TITLE AT THE TOP) AND THE THREE PART BUTTONS
+   ========================================================================== */
+.hero{background:var(--leaf);color:#fff;padding:clamp(3rem,9vw,6.5rem) 5vw 0}
+.hero h1{color:#fff;font-size:clamp(2.6rem,8vw,5.8rem);font-weight:800;max-width:14ch;letter-spacing:-.02em}
+.hero h1 span{background:var(--banana);color:var(--leaf-dark);padding:0 .15em}
+.hero .meta{margin-top:1.5rem;color:#dbe4ff;max-width:60ch}
+.hero .meta strong{color:#fff}
+.hint{margin-top:1.2rem;font-family:var(--head);font-size:.92rem;color:var(--banana)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:3rem}
+.parts a{display:block;padding:1.4rem 1.5rem 1.6rem;background:var(--leaf-dark);color:#fff;text-decoration:none;border-top:5px solid var(--banana)}
+.parts a:nth-child(2){border-top-color:#fff}
+.parts a:nth-child(3){border-top-color:var(--rose)}
+.parts a:hover{background:#001540}
+.parts b{display:block;font-family:var(--head);font-size:1.25rem;margin-bottom:.3rem}
+.parts span{font-size:.95rem;color:#c7d3f5}
+
+/* ==========================================================================
+   CSS PART D: SECTION LAYOUT (shared by Part 1, Part 2, Part 3)
+   ========================================================================== */
+main{padding:0 5vw}
+#part1{--accent:var(--rose)} #part2{--accent:var(--leaf)} #part3{--accent:var(--banana)}
+section{padding:4.5rem 0 1rem;max-width:1100px;margin:0 auto}
+.part-head{border-left:8px solid var(--accent);padding-left:1.2rem;margin-bottom:1.5rem}
+.part-head h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800}
+.part-head p{color:var(--muted);margin:.6rem 0 0}
+section>h3{font-size:1.5rem;margin:2.2rem 0 .8rem}
+h4{font-size:1.02rem;margin:1.1rem 0 .2rem;color:var(--leaf)}
+.tip{background:#fff;border-left:4px solid var(--accent);padding:.8rem 1rem;margin-bottom:1.5rem;font-size:.95rem;color:var(--muted)}
+.tip b{font-family:var(--head);color:var(--ink)}
+
+/* ==========================================================================
+   CSS PART E: PROFILE CARDS (picture on the left, text on the right)
+   ========================================================================== */
+.profile{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:2rem;padding:1.8rem;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);margin-bottom:1.5rem}
+.profile h3{font-size:1.6rem;margin-bottom:.6rem}
+figure{margin:0}
+.ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#eef2fb,#eef2fb 12px,#e3e9f7 12px,#e3e9f7 24px);border:2px dashed #8a9bc9;display:grid;place-items:center;text-align:center;color:var(--muted);font-family:var(--head);font-size:.95rem;padding:1rem;cursor:pointer}
+.ph:hover{border-color:var(--leaf);color:var(--leaf)}
+.pic{width:100%;height:auto;display:block;cursor:pointer;border-radius:4px}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;margin-bottom:.8rem;font-size:.98rem}
+.facts dt{font-family:var(--head);font-weight:700;color:var(--leaf)}
+.facts dd{margin:0}
+.add{font-family:var(--head);font-weight:700;font-size:.95rem;background:none;border:2px dashed var(--leaf);color:var(--leaf);padding:.6rem 1.1rem;cursor:pointer;margin:.2rem 0 1rem}
+.add:hover{background:var(--leaf);color:#fff}
+/* Bullet lists inside cards */
+.bullets{padding-left:1.3rem;margin-bottom:1rem;max-width:68ch}
+.bullets li{margin-bottom:.6rem}
+.bullets li strong{font-family:var(--head);font-weight:700;font-size:.95rem;color:var(--leaf)}
+
+/* ==========================================================================
+   CSS PART F: MARXISM VS FUNCTIONALISM BOXES, COMPARISON TABLE, REFLECTION BOXES
+   ========================================================================== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1rem 0 2rem}
+.lens{padding:1.4rem 1.5rem;background:#fff;border:1px solid var(--line);border-top:6px solid var(--rose)}
+.lens.func{border-top-color:var(--leaf)}
+.lens h3{font-size:1.3rem;margin-bottom:.6rem}
+.lens ul{padding-left:1.1rem}
+.lens li{margin-bottom:.6rem}
+.lens li strong{font-family:var(--head);font-weight:700;font-size:.95rem}
+.table-wrap{overflow-x:auto}
+.compare{width:100%;border-collapse:collapse;background:#fff;margin:1rem 0 2rem;font-size:.98rem}
+.compare th,.compare td{border:1px solid var(--line);padding:.75rem .9rem;text-align:left;vertical-align:top}
+.compare th{background:var(--leaf);color:#fff;font-family:var(--head)}
+.reflection{background:var(--leaf-dark);color:#fff;padding:2rem;margin:2rem 0}
+.reflection h3{color:var(--banana);margin-bottom:.6rem}
+.reflection p{color:#eee}
+.insight{background:#eef2fb;border-left:4px solid var(--accent);padding:.8rem 1rem;margin-top:1rem}
+.insight h4{margin-top:0}
+.insight p{margin-bottom:0}
+.reflection [contenteditable]:hover,.reflection [contenteditable]:focus{background:rgba(255,255,255,.15);outline-color:#fff}
+
+/* ==========================================================================
+   CSS PART G: REFERENCES, SELF-CHECK, AND FOOTER
+   ========================================================================== */
+.refs ol{padding-left:1.4rem}
+.refs li{margin-bottom:.6rem}
+.check{background:#fff;border:1px solid var(--line);padding:1.5rem;margin-top:1rem}
+.check h3{margin-bottom:.8rem}
+.check label{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.5rem;font-size:1rem;cursor:pointer}
+.check input{margin-top:.45rem;width:1.1rem;height:1.1rem;accent-color:var(--leaf)}
+footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f5;font-size:.95rem}
+
+/* ==========================================================================
+   CSS PART H: BOTTOM TOOL BAR (progress, Save as PDF, Download)
+   ========================================================================== */
+.tools{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:3px solid var(--rose);display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;padding:.6rem 5vw;font-family:var(--head);font-size:.92rem}
+.bar{flex:1 1 180px;max-width:320px;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
+.tools button{font-family:var(--head);font-weight:700;font-size:.9rem;padding:.5rem 1rem;border:2px solid var(--leaf);background:var(--leaf);color:#fff;cursor:pointer}
+.tools button.alt{background:#fff;color:var(--leaf)}
+.tools button:hover{background:var(--leaf-dark);color:#fff}
+
+/* ==========================================================================
+   CSS PART I: PHONE LAYOUT, REDUCED MOTION, AND PRINT SETTINGS
+   ========================================================================== */
+@media (max-width:760px){.profile,.split{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+@media print{.nav,.tools,.add,.parts,.hint,.check{display:none}body{padding:0}.profile,.lens,.reflection{break-inside:avoid}[contenteditable]:hover{background:none}.ph{display:none}}
+</style>
+</head>
+<body>
+
+
+<!-- ==========================================================================
+     HTML PART 1: TOP NAVIGATION MENU
+     ========================================================================== -->
+<nav class="nav" aria-label="Portfolio sections">
+  <a href="#part1">Part 1: Cartoons</a>
+  <a href="#part2">Part 2: Performers</a>
+  <a href="#part3">Part 3: Panabo City</a>
+  <a href="#refs">References</a>
+  <a href="#check">Self-check</a>
+</nav>
+
+
+<!-- ==========================================================================
+     HTML PART 2: HERO / COVER (title, your name, course, section, instructor)
+     Replace the [brackets] with your own information.
+     ========================================================================== -->
+<header class="hero">
+  <h1>Popular culture, <span>up close</span></h1>
+  <p class="meta"><strong>Name:</strong> [Your full name] | <strong>Course:</strong> GE Elect 3 | <strong>Section:</strong> [Your section]<br><strong>Instructor:</strong> [Instructor name] | Final Summative Assessment, due December 4, 2026</p>
+  <p class="hint">Click any text to edit it. Click a gray box to add a picture from your device.</p>
+  <div class="parts">
+    <a href="#part1"><b>Cartoons</b><span>What Filipino animation says about us</span></a>
+    <a href="#part2"><b>Singers and dancers</b><span>Foreign influence and personal philosophy</span></a>
+    <a href="#part3"><b>Panabo City</b><span>The experience economy through two lenses</span></a>
+  </div>
+</header>
+
+
+<main>
+
+<!-- ==========================================================================
+     HTML PART 3: PART 1 OF THE ASSESSMENT - PHILIPPINE POPULAR CULTURE IN CARTOONS
+     ========================================================================== -->
+<section id="part1">
+
+  <!-- 3A. Section heading and tip -->
+  <div class="part-head">
+    <h2>Understanding Philippine popular culture in cartoons</h2>
+    <p>Two Filipino cartoons or animated characters, what they reflect, and how they shape children.</p>
+  </div>
+  <div class="tip"><b>What earns points:</b> name specific scenes or characters as evidence, and connect each one to a concept from class such as hybridity or globalization.</div>
+
+  <!-- 3B. CARTOON 1 card -->
+  <article class="profile">
+    <figure><div class="ph" role="button" tabindex="0">Click to add a picture of Cartoon 1</div><figcaption>Source: [where the image came from]</figcaption></figure>
+    <div>
+      <h3>Super Inggo at ang Super Tropa</h3>
+      <dl class="facts"><dt>Creator or producer</dt><dd>Enrico C. Santos</dd><dt>Target audience</dt><dd>Children and young audiences</dd></dl>
+      <h4>Brief description</h4><p>The series follows Budong, a young boy who secretly becomes the superhero Super Inggo. Together with his friends, he forms the Super Tropa and experiences adventures while helping others and learning important life lessons. It is mainly intended for children and young audiences.</p>
+      <h4>Values, traditions, beliefs, or social issues it reflects</h4>
+      <p>The cartoon reflects the Filipino values of friendship, courage, family love, helping others, and perseverance. The character's ordinary life also represents the experiences of Filipino children, especially those who come from simple families.</p>
+      <p>It shows that being a hero does not always mean being rich or powerful. A person can be a hero by helping others, being brave, and doing what is right.</p>
+      <div class="insight"><h4>My personal insight</h4><p>For me, Super Inggo represents the idea that ordinary Filipinos can do extraordinary things. I like how the cartoon combines superhero adventures with Filipino family life and relatable situations. It can inspire children to believe in themselves and help their communities.</p></div>
+    </div>
+  </article>
+
+  <!-- 3C. CARTOON 2 card -->
+  <article class="profile">
+    <figure><div class="ph" role="button" tabindex="0">Click to add a picture of Cartoon 2</div><figcaption>Source: [image source]</figcaption></figure>
+    <div>
+      <h3>Captain Barbell</h3>
+      <dl class="facts"><dt>Creator or producer</dt><dd>Mars Ravelo</dd><dt>Target audience</dt><dd>Children, teenagers, and general audiences</dd></dl>
+      <h4>Brief description</h4><p>Captain Barbell is a Filipino superhero about a weak and ordinary man named Teng who gains extraordinary strength after using a magical barbell. He uses his powers to protect people, fight criminals, and help those in need. The character is intended for children, teenagers, and general audiences.</p>
+      <h4>Values, traditions, beliefs, or social issues it reflects</h4>
+      <p>Captain Barbell reflects Filipino values such as courage, kindness, perseverance, helping others, and standing up for what is right. His ordinary identity represents people who experience difficulties in life, while his transformation shows that even someone who appears weak can become strong and make a difference.</p>
+      <p>The character also reflects the Filipino belief that heroes should protect the innocent and help people who cannot defend themselves. His stories often show the importance of using strength responsibly instead of abusing power. Captain Barbell can inspire children to be brave, helpful, and responsible. His stories teach them that being a hero is not only about physical strength but also about having a good heart, helping others, and making the right decisions.</p>
+      <div class="insight"><h4>My personal insight</h4><p>For me, Captain Barbell is a meaningful Filipino superhero because he shows that a person's weaknesses do not define their worth. I like his character because he uses his strength to protect others instead of selfishly using it for himself. His story reminds me that real strength comes from courage, kindness, and the willingness to help people. I believe Filipino superheroes like Captain Barbell help preserve our popular culture because they represent Filipino creativity and values while inspiring younger generations.</p></div>
+    </div>
+  </article>
+
+  <!-- 3D. How cartoons influence children -->
+  <h3>How cartoons influence children</h3>
+  <p>Cartoons shape how children think and act because children watch them often and copy what they see. When a hero like Super Inggo helps his friends or Captain Barbell protects people who cannot defend themselves, children learn that kindness, courage, and teamwork are admired. They may copy these behaviors by sharing, helping classmates, or standing up for someone who is being bullied.</p>
+  <p>Cartoons also shape perceptions. Children see Filipino homes, neighborhoods, language, and family life on screen, so they begin to understand what is "normal" in Filipino culture. Characters like Teng and Narda, who are ordinary people before they become heroes, teach children that a person's worth is not based on wealth or strength. At the same time, cartoons can have negative effects if they show too much violence or stereotypes, so children need guidance from parents and teachers.</p>
+
+  <!-- 3E. Reflection box for Part 1 -->
+  <div class="reflection">
+    <h3>My insight: preserving, promoting, or changing culture</h3>
+    <p>I believe Filipino cartoons do all three. They <strong>preserve</strong> culture by keeping old stories and values alive, like Captain Barbell, which is still retold today for new generations. They <strong>promote</strong> culture by showing Filipino language, family life, and heroes to children and to audiences around the world. They also <strong>change</strong> culture because new versions mix modern technology, global superhero styles, and current social issues with Filipino stories. This is hybridity: local characters shaped by global trends. From my own experience, these heroes taught me that being kind and brave matters more than being powerful.</p>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     HTML PART 4: PART 2 OF THE ASSESSMENT - SINGERS AND DANCERS
+     ========================================================================== -->
+<section id="part2">
+
+  <!-- 4A. Section heading and tip -->
+  <div class="part-head">
+    <h2>Name your singers and dancers</h2>
+    <p>One Filipino performer, one foreign performer, and what each says about popular culture and about me.</p>
+  </div>
+  <div class="tip"><b>What earns points:</b> give specific songs or performances, and explain how each foreign element appears in the work, not just that it exists.</div>
+
+  <!-- 4B. FILIPINO PERFORMER card -->
+  <article class="profile">
+    <figure><div class="ph" role="button" tabindex="0">Click to add a picture of your Filipino performer</div><figcaption>Source: [image source]</figcaption></figure>
+    <div>
+      <h3>Ben&amp;Ben</h3>
+
+      <h4>Background</h4>
+      <p>Ben&amp;Ben is a Filipino folk-pop band formed in Manila in the mid-2010s and led by the twin brothers Paolo and Miguel Benjamin. It is a large band of around nine members, with guitars, keys, bass, drums, percussion, violin, and horns. They became widely known through streaming platforms and social media, especially with songs like "Kathang Isip" and "Araw-Araw." Their debut album, <em>Limasawa Street</em>, brought them to a national audience, and they have since become one of the most popular bands in the Philippines. They are known for heartfelt songs about love, family, and hope, and for their energetic live concerts.</p>
+
+      <h4>Foreign influences</h4>
+      <ul class="bullets">
+        <li><strong>Music:</strong> Their sound draws on Western folk, indie-folk, and acoustic pop, with layered vocal harmonies, acoustic guitar, and songs that build from soft verses to a big chorus.</li>
+        <li><strong>Performance:</strong> They perform as a full band of about nine members, with strings and brass, similar to international folk-pop and indie bands. Their concerts use a modern stage and lighting setup.</li>
+        <li><strong>Fashion and visuals:</strong> Their music videos and photoshoots use a clean, casual indie style that follows global trends.</li>
+        <li><strong>Artistic expression:</strong> They have covered and reworked songs from other styles and eras, which shows how they borrow and blend sounds.</li>
+      </ul>
+
+      <h4>How the influences are incorporated</h4>
+      <ul class="bullets">
+        <li>In songs like "Kathang Isip" and "Leaves," the acoustic guitar and soft vocals open the song, then the full band joins as the chorus grows. This is a familiar Western folk-pop build.</li>
+        <li>Several members sing together in layered harmonies, which is a Western technique, but the lyrics and emotions are Filipino.</li>
+        <li>Violin and horns add a full, cinematic sound in their recordings and live shows.</li>
+        <li>Their concerts follow international stage and lighting style, while the crowd sings along to Filipino lyrics.</li>
+        <li>In short, the foreign style is the method, while the message and story stay Filipino. This is hybridity: global sounds blended with local meaning.</li>
+      </ul>
+
+      <h4>How they keep Filipino identity</h4>
+      <ul class="bullets">
+        <li><strong>Language:</strong> Many of their songs are in Filipino, and mixing Filipino and English reflects how many Filipinos actually speak.</li>
+        <li><strong>Themes:</strong> They sing about love, family, longing, hope, and everyday Filipino life.</li>
+        <li><strong>Social awareness:</strong> Their version of "Upuan," originally by Gloc-9, shows respect for Filipino music and attention to the struggles of ordinary workers.</li>
+        <li><strong>Community:</strong> Their songs are sung at gatherings, school events, and online, so they become part of shared Filipino experience.</li>
+        <li><strong>Pride in local music:</strong> Their success shows that Filipino bands can reach a wide audience while keeping their own voice.</li>
+      </ul>
+
+      <div class="insight"><h4>My personal insight</h4><p>[What Ben&amp;Ben means to you: when you first heard them, which song you remember, and how it made you feel about Filipino music today.]</p></div>
+    </div>
+  </article>
+
+  <!-- 4C. FOREIGN PERFORMER card -->
+  <article class="profile">
+    <figure><div class="ph" role="button" tabindex="0">Click to add a picture of your foreign performer</div><figcaption>Source: [image source]</figcaption></figure>
+    <div>
+      <h3>Bruno Mars</h3>
+
+      <h4>Background</h4>
+      <p>Bruno Mars is an American singer-songwriter, producer, and performer, born in Hawaii as Peter Hernandez. He grew up in a musical family and began performing as a child. He became widely known in the 2010s with hits like "Just the Way You Are" and "Uptown Funk." Many Filipinos also know that his mother has Filipino roots.</p>
+
+      <h4>Characteristics, values, and messages in their work</h4>
+      <ul class="bullets">
+        <li><strong>Self-acceptance:</strong> "Just the Way You Are" tells a person they are beautiful as they are, with no need to change.</li>
+        <li><strong>Love and heartbreak:</strong> "When I Was Your Man" is about regret and learning from mistakes in a relationship.</li>
+        <li><strong>Joy and celebration:</strong> "Uptown Funk" and "24K Magic" are about having fun, confidence, and enjoying life with friends.</li>
+        <li><strong>Hard work and showmanship:</strong> His live shows use tight band performances, dance moves, and costumes inspired by older funk, soul, and R&amp;B stars.</li>
+        <li><strong>Respect for music history:</strong> His style honors older artists and genres, as seen in his Silk Sonic project with Anderson .Paak.</li>
+      </ul>
+
+      <h4>How he influenced my life philosophy</h4>
+      <ul class="bullets">
+        <li><strong>Attitude:</strong> His songs remind me to accept myself and not to compare myself with others.</li>
+        <li><strong>Belief:</strong> I believe that enjoying life and working hard can go together.</li>
+        <li><strong>Aspiration:</strong> Seeing how much he practices and performs pushes me to improve my own skills.</li>
+        <li><strong>Perspective:</strong> I see that music can make people happy and also teach lessons about love and mistakes.</li>
+      </ul>
+
+      <h4>Songs and performances as evidence</h4>
+      <p>"Just the Way You Are" (self-acceptance), "When I Was Your Man" (learning from mistakes), "Uptown Funk" and "24K Magic" (joy, confidence, and showmanship), and "That's What I Like" (love and celebration).</p>
+
+      <div class="insight"><h4>My personal insight</h4><p>[A moment, song, or lesson that changed how you think. Example: a song you heard during a hard time and what you learned from it.]</p></div>
+    </div>
+  </article>
+
+  <!-- 4D. Reflection box for Part 2 -->
+  <div class="reflection">
+    <h3>My reflection: Filipino and foreign performers in popular culture</h3>
+    <p>Filipino performers like Ben&amp;Ben keep our language, stories, and values alive in popular culture, so listeners can see themselves in the music. Foreign performers like Bruno Mars bring new sounds, styles, and messages that Filipino fans enjoy and learn from. Together they show how popular culture grows: global styles shape how music sounds and looks, while Filipino artists give those styles local meaning. For me, Ben&amp;Ben feels close to home, while Bruno Mars widens how I see music and life. [Add one example from your own experience.]</p>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     HTML PART 5: PART 3 OF THE ASSESSMENT - PANABO CITY EXPERIENCE ECONOMY
+     Replace the two examples with places you have actually visited if you prefer.
+     ========================================================================== -->
+<section id="part3">
+
+  <!-- 5A. Section heading and tip -->
+  <div class="part-head">
+    <h2>Critiquing Panabo City's experience economy</h2>
+    <p>Two local examples, read through Marxism and Functionalism.</p>
+  </div>
+  <div class="tip"><b>What earns points:</b> use the same two examples in both lenses, and take a clear position in your final assessment.</div>
+
+  <!-- 5B. EXAMPLE 1 (establishment, event, or activity) -->
+  <article class="profile">
+    <figure><div class="ph" role="button" tabindex="0">Click to add a photo of Agriya Nature + Entertainment</div><figcaption>Source: [your own photo or credited source]</figcaption></figure>
+    <div>
+      <h3>Agriya Nature + Entertainment</h3>
+      <h4>Description</h4><p>Agriya is an agri-township in Panabo City, Davao del Norte, that combines farm and nature attractions with entertainment. It is part of the city's effort to turn the "Banana Capital of the Philippines" into a place visitors can enjoy, not just a place that grows bananas.</p>
+      <h4>The experience it offers</h4><p>Instead of selling only a product, Agriya sells an experience. Visitors can take part in activities such as a Banana Walk, where they get close to banana farming, and enjoy nature and entertainment in one place. The visit becomes memorable and shareable, which is the idea of the experience economy.</p>
+      <div class="insight"><h4>My personal insight</h4><p>[Your own visit or experience there, or what you think about it if you have not visited.]</p></div>
+    </div>
+  </article>
+
+  <!-- 5C. EXAMPLE 2 -->
+  <article class="profile">
+    <figure><div class="ph" role="button" tabindex="0">Click to add a photo of the Binulig Festival</div><figcaption>Source: [your own photo or credited source]</figcaption></figure>
+    <div>
+      <h3>Binulig Festival</h3>
+      <h4>Description</h4><p>The Binulig Festival is an annual festival in Panabo City that celebrates the city's harvest. It honors the hard work of its people, its culture, and its abundant produce, with community activities, performances, and food.</p>
+      <h4>The experience it offers</h4><p>The festival sells a shared experience: street events, local food, dancing, and community pride. Visitors and residents do more than shop. They join a celebration that tells the story of Panabo's farming identity, which draws crowds and spending to local businesses.</p>
+      <div class="insight"><h4>My personal insight</h4><p>[Your own experience at the festival, or what you saw or heard about it.]</p></div>
+    </div>
+  </article>
+  <button class="add" type="button">+ Add another example</button>
+
+  <!-- 5D. TWO LENSES: Marxist (left) and Functionalist (right) -->
+  <div class="split">
+
+    <!-- 5D-1. MARXIST PERSPECTIVE -->
+    <div class="lens">
+      <h3>Marxist perspective</h3>
+      <ul>
+        <li><strong>Ownership and control:</strong> Agriya is a privately developed attraction, so its owners and investors control the activities, prices, and profit. The Binulig Festival is mainly organized by the city government with sponsors, but local businesses and large companies still shape and benefit from it.</li>
+        <li><strong>Who benefits most:</strong> Owners, investors, and sponsors benefit most because they earn profit and publicity. Workers and small vendors earn income, but usually much less than the owners, while visitors receive the experience for a price.</li>
+        <li><strong>Class, labor, and profit:</strong> The banana industry that inspires these experiences depends on workers who do hard labor for low pay, while companies gain large profits. Turning that same labor into entertainment can hide this inequality, because visitors enjoy the "story" of bananas without seeing the workers' conditions.</li>
+        <li><strong>Access:</strong> Not everyone has equal access. Entrance fees, food, transport, and souvenirs cost money, so lower-income families may enjoy these experiences less often. Free community events like parts of the festival are more open, but the best activities often require payment.</li>
+      </ul>
+    </div>
+
+    <!-- 5D-2. FUNCTIONALIST PERSPECTIVE -->
+    <div class="lens func">
+      <h3>Functionalist perspective</h3>
+      <ul>
+        <li><strong>Local economy:</strong> Both examples bring visitors and spending to Panabo City. Money goes to food stalls, transport, shops, and services, and it supports the city's image as the Banana Capital.</li>
+        <li><strong>Jobs and livelihood:</strong> They provide work for staff, guides, performers, vendors, drivers, and organizers. Farmers and small businesses also gain a market for their products during events.</li>
+        <li><strong>Community:</strong> The festival brings families, schools, and groups together, strengthening pride and cooperation. Attractions like Agriya promote tourism and encourage the city to improve roads, services, and facilities.</li>
+        <li><strong>Stability:</strong> By creating jobs, income, and shared traditions, these activities help keep the community's economy and social life steady. They also help preserve local identity by celebrating farming and harvest.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5E. COMPARISON TABLE: Marxism vs Functionalism -->
+  <h3>Comparing the two perspectives</h3>
+  <div class="table-wrap"><table class="compare">
+    <thead><tr><th>Question</th><th>Marxism</th><th>Functionalism</th></tr></thead>
+    <tbody>
+      <tr><td>What does it focus on?</td><td>Power, ownership, class conflict, and who profits from workers' labor.</td><td>How each part of society works together to keep the community stable and functioning.</td></tr>
+      <tr><td>How does it see the experience economy?</td><td>As a way for owners to turn culture and labor into profit, while inequality stays hidden behind the fun.</td><td>As a useful system that creates jobs, income, tourism, and shared identity for the community.</td></tr>
+      <tr><td>Example from Panabo City</td><td>Agriya's entrance fees and activities mainly benefit its owners, and not every family can afford them.</td><td>The Binulig Festival brings people together and supports vendors, farmers, and local businesses.</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- 5F. CRITICAL ASSESSMENT (your final position) -->
+  <div class="reflection">
+    <h3>My critical assessment</h3>
+    <p>In my view, the experience economy in Panabo City benefits the community, but not equally. Functionalism is right that places like Agriya and events like the Binulig Festival create jobs, bring visitors, and strengthen community pride. However, Marxism shows that most of the profit and control stay with owners and investors, while workers and low-income families receive smaller shares and may not afford the experiences. To benefit the whole community, the city should keep community events free or low-cost, support small local vendors and farmers, and make sure workers receive fair wages. [Add one sentence about what you personally saw or experienced to support your position.]</p>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     HTML PART 6: REFERENCES
+     Check every link, add the date you accessed it, and follow the format your instructor requires.
+     ========================================================================== -->
+<section id="refs" class="refs">
+  <div class="part-head"><h2>References</h2></div>
+  <ol>
+    <li>City Government of Panabo. (n.d.). <em>Tourism development</em>. https://panabocity.gov.ph/tourism-development</li>
+    <li>Tourism Promotions Board Philippines. (2023). <em>Itinerary, Module 2: Local MICE organizers fam trip</em> (Agriya Nature + Entertainment, Panabo City). https://www.tpb.gov.ph/wp-content/uploads/2023/02/TPB-RFQ_2023-02-036-Itinerary_Module-2_Local-MICE-Organizers-Fam-Trip.pdf</li>
+    <li>Bria Homes. (n.d.). <em>Best things to do when you visit Panabo, Davao</em> (Binulig Festival). https://www.bria.com.ph/?p=64184</li>
+    <li>Wikipedia. (n.d.). <em>Panabo</em>. https://en.wikipedia.org/wiki/Panabo</li>
+    <li>[Sources for Super Inggo at ang Super Tropa and Captain Barbell]</li>
+    <li>[Sources for Ben&amp;Ben and Bruno Mars (official pages, interviews, song and video titles)]</li>
+    <li>[Image credits and sources for every picture]</li>
+  </ol>
+</section>
+
+
+<!-- ==========================================================================
+     HTML PART 7: RUBRIC SELF-CHECK (not printed, not graded)
+     ========================================================================== -->
+<section id="check">
+  <div class="check">
+    <h3>Rubric self-check (not printed or graded)</h3>
+    <label><input type="checkbox"> Content: all three parts are accurate and detailed (20)</label>
+    <label><input type="checkbox"> Analysis: I applied popular culture, foreign influence, Marxism, and Functionalism with examples (25)</label>
+    <label><input type="checkbox"> Insight: my reflections are personal and supported by examples (15)</label>
+    <label><input type="checkbox"> Organization: every required item is included and in order (15)</label>
+    <label><input type="checkbox"> Visuals: every part has relevant pictures with sources (15)</label>
+    <label><input type="checkbox"> Grammar and references: I proofread and cited every source (10)</label>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ==========================================================================
+     HTML PART 8: FOOTER
+     ========================================================================== -->
+<footer contenteditable="true">[Your name] | GE Elect 3 | Final Summative Assessment | Submitted through LMS</footer>
+
+
+<!-- ==========================================================================
+     HTML PART 9: BOTTOM TOOL BAR (progress counter, Save as PDF, Download)
+     ========================================================================== -->
+<div class="tools" role="region" aria-label="Portfolio tools">
+  <span id="count">Checking progress…</span>
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  <span>
+    <button type="button" class="alt" id="print">Save as PDF</button>
+    <button type="button" id="save">Download my work</button>
+  </span>
+</div>
+
+<!-- Hidden file picker used when you click a gray picture box -->
+<input type="file" id="picker" accept="image/*" hidden>
+
+
+<script>
+/* ==========================================================================
+   JAVASCRIPT (makes the page editable and the buttons work)
+   You do not need to change anything below.
+   ========================================================================== */
+(function(){
+
+  /* ---- JS PART 1: Make text editable and count what is still unfilled ---- */
+  var EDIT='main p, main li, main td, main figcaption, main dd, .profile h3, .hero .meta, .hint';
+  var fields=[];
+  function makeEditable(root){
+    root.querySelectorAll(EDIT).forEach(function(el){
+      if(el.closest('.check')||el.classList.contains('hint'))return;
+      el.setAttribute('contenteditable','true');
+      el.setAttribute('spellcheck','true');
+    });
+  }
+  function update(){
+    var all=[].slice.call(document.querySelectorAll('[contenteditable]'));
+    var left=all.filter(function(e){return /\[[^\]]+\]/.test(e.textContent)}).length;
+    var pics=document.querySelectorAll('.ph').length;
+    var done=all.length-left;
+    document.getElementById('count').textContent=left+' text blocks and '+pics+' pictures still to fill';
+    document.getElementById('fill').style.width=Math.round(done/Math.max(all.length,1)*100)+'%';
+  }
+  makeEditable(document);
+  update();
+
+  /* ---- JS PART 2: Select the [placeholder] text on click so typing replaces it ---- */
+  document.addEventListener('focusin',function(e){
+    var t=e.target;
+    if(t.hasAttribute&&t.hasAttribute('contenteditable')&&/^\[[^\]]*\]$/.test(t.textContent.trim())){
+      var r=document.createRange();r.selectNodeContents(t);
+      var s=getSelection();s.removeAllRanges();s.addRange(r);
+    }
+  });
+  document.addEventListener('input',update);
+
+  /* ---- JS PART 3: Add pictures (click a gray box or an existing picture) ---- */
+  var picker=document.getElementById('picker'),target=null;
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.ph, .pic');
+    if(t){target=t;picker.click();}
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ph')){e.preventDefault();target=e.target;picker.click();}
+  });
+  picker.addEventListener('change',function(){
+    var f=picker.files[0];if(!f||!target)return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      var img=target.tagName==='IMG'?target:document.createElement('img');
+      img.src=rd.result;img.className='pic';img.alt=window.prompt('Describe this picture in a few words (for accessibility):','')||'Portfolio picture';
+      if(target!==img)target.replaceWith(img);
+      picker.value='';update();
+    };
+    rd.readAsDataURL(f);
+  });
+
+  /* ---- JS PART 4: "+ Add another example" button (copies the last card) ---- */
+  document.querySelectorAll('.add').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var cards=btn.parentElement.querySelectorAll('.profile');
+      var clone=cards[cards.length-1].cloneNode(true);
+      var img=clone.querySelector('.pic');
+      if(img){var ph=document.createElement('div');ph.className='ph';ph.setAttribute('role','button');ph.tabIndex=0;ph.textContent='Click to add a picture';img.replaceWith(ph);}
+      clone.querySelectorAll('[contenteditable]').forEach(function(el){el.textContent='[Write here]';});
+      btn.before(clone);update();
+    });
+  });
+
+  /* ---- JS PART 5: "Save as PDF" and "Download my work" buttons ---- */
+  document.getElementById('print').addEventListener('click',function(){window.print();});
+  document.getElementById('save').addEventListener('click',function(){
+    document.querySelectorAll('.check input').forEach(function(c){c.checked?c.setAttribute('checked',''):c.removeAttribute('checked');});
+    var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+    a.download='my-digital-portfolio.html';
+    document.body.appendChild(a);a.click();a.remove();
+  });
+})();
+</script>
+</body>
+</html>
