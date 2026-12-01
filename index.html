@@ -8,10 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
-/* ==========================================================================
-   CSS PART A: COLORS, FONTS, AND BASIC SETTINGS
-   (Change colors and fonts here)
-   ========================================================================== */
+/* CSS PART A: COLORS, FONTS, AND BASIC SETTINGS */
 :root{
   --leaf:#0038a8; --leaf-dark:#00205b; --banana:#fcd116; --sea:#0038a8; --rose:#ce1126;
   --paper:#fbfcff; --card:#fff; --ink:#101828; --muted:#4a5578; --line:#d6dcec;
@@ -30,16 +27,12 @@ p{max-width:68ch;margin-bottom:1rem}
 [contenteditable]:hover{background:rgba(252,209,22,.22)}
 [contenteditable]:focus{background:rgba(252,209,22,.32);outline:2px solid var(--leaf)}
 
-/* ==========================================================================
-   CSS PART B: TOP NAVIGATION MENU
-   ========================================================================== */
+/* CSS PART B: TOP NAVIGATION MENU */
 .nav{position:sticky;top:0;z-index:20;background:var(--leaf-dark);display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding:.8rem 5vw}
 .nav a{color:#fff;text-decoration:none;font-family:var(--head);font-weight:500;font-size:.95rem;padding:.2rem 0;border-bottom:2px solid transparent}
-.nav a:hover{border-color:var(--banana)}
+.nav a:hover,.nav a.on{border-color:var(--banana)}
 
-/* ==========================================================================
-   CSS PART C: HERO (BIG TITLE AT THE TOP) AND THE THREE PART BUTTONS
-   ========================================================================== */
+/* CSS PART C: HERO AND THE THREE PART BUTTONS */
 .hero{background:var(--leaf);color:#fff;padding:clamp(3rem,9vw,6.5rem) 5vw 0}
 .hero h1{color:#fff;font-size:clamp(2.6rem,8vw,5.8rem);font-weight:800;max-width:14ch;letter-spacing:-.02em}
 .hero h1 span{background:var(--banana);color:var(--leaf-dark);padding:0 .15em}
@@ -54,9 +47,7 @@ p{max-width:68ch;margin-bottom:1rem}
 .parts b{display:block;font-family:var(--head);font-size:1.25rem;margin-bottom:.3rem}
 .parts span{font-size:.95rem;color:#c7d3f5}
 
-/* ==========================================================================
-   CSS PART D: SECTION LAYOUT (shared by Part 1, Part 2, Part 3)
-   ========================================================================== */
+/* CSS PART D: SECTION LAYOUT */
 main{padding:0 5vw}
 #part1{--accent:var(--rose)} #part2{--accent:var(--leaf)} #part3{--accent:var(--banana)}
 section{padding:4.5rem 0 1rem;max-width:1100px;margin:0 auto}
@@ -65,32 +56,23 @@ section{padding:4.5rem 0 1rem;max-width:1100px;margin:0 auto}
 .part-head p{color:var(--muted);margin:.6rem 0 0}
 section>h3{font-size:1.5rem;margin:2.2rem 0 .8rem}
 h4{font-size:1.02rem;margin:1.1rem 0 .2rem;color:var(--leaf)}
-.tip{background:#fff;border-left:4px solid var(--accent);padding:.8rem 1rem;margin-bottom:1.5rem;font-size:.95rem;color:var(--muted)}
-.tip b{font-family:var(--head);color:var(--ink)}
 
-/* ==========================================================================
-   CSS PART E: PROFILE CARDS (picture on the left, text on the right)
-   ========================================================================== */
+/* CSS PART E: PROFILE CARDS */
 .profile{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:2rem;padding:1.8rem;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);margin-bottom:1.5rem}
 .profile h3{font-size:1.6rem;margin-bottom:.6rem}
 figure{margin:0}
 .ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#eef2fb,#eef2fb 12px,#e3e9f7 12px,#e3e9f7 24px);border:2px dashed #8a9bc9;display:grid;place-items:center;text-align:center;color:var(--muted);font-family:var(--head);font-size:.95rem;padding:1rem;cursor:pointer}
 .ph:hover{border-color:var(--leaf);color:var(--leaf)}
-.pic{width:100%;height:auto;display:block;cursor:pointer;border-radius:4px}
+.pic{width:100%;height:auto;max-height:420px;object-fit:cover;display:block;cursor:pointer;border-radius:4px}
 figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;margin-bottom:.8rem;font-size:.98rem}
 .facts dt{font-family:var(--head);font-weight:700;color:var(--leaf)}
 .facts dd{margin:0}
-.add{font-family:var(--head);font-weight:700;font-size:.95rem;background:none;border:2px dashed var(--leaf);color:var(--leaf);padding:.6rem 1.1rem;cursor:pointer;margin:.2rem 0 1rem}
-.add:hover{background:var(--leaf);color:#fff}
-/* Bullet lists inside cards */
 .bullets{padding-left:1.3rem;margin-bottom:1rem;max-width:68ch}
 .bullets li{margin-bottom:.6rem}
 .bullets li strong{font-family:var(--head);font-weight:700;font-size:.95rem;color:var(--leaf)}
 
-/* ==========================================================================
-   CSS PART F: MARXISM VS FUNCTIONALISM BOXES, COMPARISON TABLE, REFLECTION BOXES
-   ========================================================================== */
+/* CSS PART F: LENSES, TABLE, REFLECTION BOXES */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1rem 0 2rem}
 .lens{padding:1.4rem 1.5rem;background:#fff;border:1px solid var(--line);border-top:6px solid var(--rose)}
 .lens.func{border-top-color:var(--leaf)}
@@ -108,59 +90,89 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .insight{background:#eef2fb;border-left:4px solid var(--accent);padding:.8rem 1rem;margin-top:1rem}
 .insight h4{margin-top:0}
 .insight p{margin-bottom:0}
+.insight p+p{margin-top:.8rem}
 .reflection [contenteditable]:hover,.reflection [contenteditable]:focus{background:rgba(255,255,255,.15);outline-color:#fff}
 
-/* ==========================================================================
-   CSS PART G: REFERENCES, SELF-CHECK, AND FOOTER
-   ========================================================================== */
+/* CSS PART G: REFERENCES AND FOOTER */
 .refs ol{padding-left:1.4rem}
-.refs li{margin-bottom:.6rem}
-.check{background:#fff;border:1px solid var(--line);padding:1.5rem;margin-top:1rem}
-.check h3{margin-bottom:.8rem}
-.check label{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.5rem;font-size:1rem;cursor:pointer}
-.check input{margin-top:.45rem;width:1.1rem;height:1.1rem;accent-color:var(--leaf)}
+.refs li{margin-bottom:.6rem;overflow-wrap:anywhere}
 footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f5;font-size:.95rem}
+footer p{margin:0;max-width:none}
 
-/* ==========================================================================
-   CSS PART H: BOTTOM TOOL BAR (progress, Save as PDF, Download)
-   ========================================================================== */
+/* CSS PART H: BOTTOM TOOL BAR AND BACK-TO-TOP */
 .tools{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:3px solid var(--rose);display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;padding:.6rem 5vw;font-family:var(--head);font-size:.92rem}
 .bar{flex:1 1 180px;max-width:320px;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
-.tools button{font-family:var(--head);font-weight:700;font-size:.9rem;padding:.5rem 1rem;border:2px solid var(--leaf);background:var(--leaf);color:#fff;cursor:pointer}
-.tools button.alt{background:#fff;color:var(--leaf)}
-.tools button:hover{background:var(--leaf-dark);color:#fff}
+.top{position:fixed;right:1rem;bottom:4.2rem;z-index:25;background:var(--leaf);color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;padding:.5rem .8rem;border-radius:4px}
 
-/* ==========================================================================
-   CSS PART I: PHONE LAYOUT, REDUCED MOTION, AND PRINT SETTINGS
-   ========================================================================== */
+/* CSS PART I: PHONE, REDUCED MOTION, PRINT */
 @media (max-width:760px){.profile,.split{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
-@media print{.nav,.tools,.add,.parts,.hint,.check{display:none}body{padding:0}.profile,.lens,.reflection{break-inside:avoid}[contenteditable]:hover{background:none}.ph{display:none}}
+@media print{.nav,.tools,.top,.parts,.hint{display:none}body{padding:0}.profile,.lens,.reflection{break-inside:avoid}[contenteditable]:hover{background:none}.ph{display:none}}
+
+/* CREATIVE LAYER: hero sun, numbering, tags, media, visuals, reveal */
+.hero{position:relative;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;right:-110px;top:-110px;width:420px;height:420px;border-radius:50%;background:repeating-conic-gradient(rgba(252,209,22,.30) 0 5deg,transparent 5deg 15deg);animation:spin 80s linear infinite}
+.hero::after{content:"";position:absolute;right:30px;top:30px;width:120px;height:120px;border-radius:50%;background:var(--banana);opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:.3rem .9rem;border-radius:99px;font-family:var(--head);font-size:.9rem}
+main{counter-reset:pn}
+section:not(.refs) .part-head h2::before{counter-increment:pn;content:"PART 0" counter(pn);display:block;font-size:.8rem;letter-spacing:.18em;color:var(--muted);margin-bottom:.4rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .6rem}
+.tags span{background:#eef2fb;color:var(--leaf-dark);font-family:var(--head);font-size:.8rem;font-weight:700;padding:.2rem .65rem;border-radius:99px;border:1px solid var(--line)}
+.media{display:inline-block;margin:.2rem 0 .8rem;background:var(--rose);color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;font-size:.88rem;padding:.45rem .9rem;border-radius:99px}
+.media:hover{background:var(--leaf-dark)}
+.profile{transition:box-shadow .25s}
+.profile:hover{box-shadow:0 12px 28px rgba(0,32,91,.12)}
+.profile figure{overflow:hidden;border-radius:4px}
+.pic{transition:transform .4s}
+.profile:hover .pic{transform:scale(1.04)}
+.compare tbody tr:nth-child(even){background:#f4f7ff}
+.compare td:first-child{font-family:var(--head);font-weight:700;color:var(--leaf)}
+.lens{transition:transform .25s,box-shadow .25s}
+.lens:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,32,91,.12)}
+.reflection{position:relative;border-radius:6px}
+.reflection::before{content:"\201C";position:absolute;top:-.3rem;right:1.2rem;font-size:6rem;line-height:1;color:rgba(252,209,22,.35);font-family:var(--head)}
+.formula{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 1.4rem}
+.formula .box{flex:1 1 150px;padding:1rem;border-radius:10px;text-align:center;font-family:var(--head)}
+.formula .box b{display:block;font-size:1.1rem}
+.formula .box small{font-size:.85rem}
+.formula .g{background:#e3e9f7;color:var(--leaf-dark)}
+.formula .f{background:#fff3b8;color:#5a4700}
+.formula .h{background:var(--leaf);color:#fff}
+.formula .op{align-self:center;font-family:var(--head);font-size:1.8rem;font-weight:800;color:var(--rose)}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:1rem 0 .4rem;align-items:end}
+.ladder div{padding:1rem;font-family:var(--head);color:var(--leaf-dark);border-radius:8px 8px 0 0}
+.ladder b{display:block;font-size:1.05rem}
+.ladder small{font-size:.85rem}
+.ladder .s1{background:#e3e9f7;min-height:110px}.ladder .s2{background:#c8d4f2;min-height:140px}
+.ladder .s3{background:#8fa8e6;min-height:170px}.ladder .s4{background:var(--banana);min-height:200px}
+.cap{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem}
+.rv{transition:opacity .6s,transform .6s}
+.rv:not(.in){opacity:0;transform:translateY(24px)}
+@media (max-width:760px){.ladder{grid-template-columns:1fr}.ladder div{min-height:0!important;border-radius:8px}.hero::before,.hero::after{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}.rv{transition:none}}
+@media print{.rv:not(.in){opacity:1;transform:none}.hero::before,.hero::after,.media{display:none}}
 </style>
 </head>
 <body>
 
-
-<!-- ==========================================================================
-     HTML PART 1: TOP NAVIGATION MENU
-     ========================================================================== -->
+<!-- HTML PART 1: TOP NAVIGATION MENU -->
 <nav class="nav" aria-label="Portfolio sections">
   <a href="#part1">Part 1: Cartoons</a>
   <a href="#part2">Part 2: Performers</a>
   <a href="#part3">Part 3: Panabo City</a>
   <a href="#refs">References</a>
-  <a href="#check">Self-check</a>
 </nav>
 
-
-<!-- ==========================================================================
-     HTML PART 2: HERO / COVER (title, your name, course, section, instructor)
-     Replace the [brackets] with your own information.
-     ========================================================================== -->
+<!-- HTML PART 2: HERO / COVER -->
 <header class="hero">
   <h1>Javed Digital Portfolio, <span>Philippine Popular culture</span></h1>
   <p class="meta"><strong>Name:</strong> Javed Daganda | <strong>Course:</strong> GE Elect 3 | <strong>Section:</strong> BSIS-3A<br><strong>Instructor:</strong> Myrelle Joy Dabalos Olita</p>
+
+  <div class="chips"><span>🦸 2 cartoons</span><span>🎤 2 singers</span><span>🍌 2 Panabo experiences</span><span>⚖️ 2 lenses</span></div>
 
   <div class="parts">
     <a href="#part1"><b>Cartoons</b><span>What Filipino animation says about us</span></a>
@@ -169,27 +181,22 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
   </div>
 </header>
 
-
 <main>
 
-<!-- ==========================================================================
-     HTML PART 3: PART 1 OF THE ASSESSMENT - PHILIPPINE POPULAR CULTURE IN CARTOONS
-     ========================================================================== -->
+<!-- HTML PART 3: PART 1 - CARTOONS -->
 <section id="part1">
-
-  <!-- 3A. Section heading and tip -->
   <div class="part-head">
     <h2>Understanding Philippine popular culture in cartoons</h2>
-    <p>Two Filipino cartoons or animated characters, what they reflect, and how they shape children.</p>
+    <p>Heroes who start as ordinary people, and what they teach Filipino children.</p>
   </div>
-  <div class="tip"><b>What earns points:</b> name specific scenes or characters as evidence, and connect each one to a concept from class such as hybridity or globalization.</div>
 
-  <!-- 3B. CARTOON 1 card -->
   <article class="profile">
-    <figure><img class="pic" src="Images/Super_Inggo_at_ang_Super_Tropa.webp" alt="Super Inggo at ang Super Tropa" data-label="Click to add a picture of Cartoon 1"><figcaption>Source: [laskon.fandom.com]</figcaption></figure>
+    <figure><img class="pic" loading="lazy" src="Images/Super_Inggo_at_ang_Super_Tropa.webp" alt="Super Inggo at ang Super Tropa" data-label="Click to add a picture of Cartoon 1"><figcaption>Source: laskon.fandom.com</figcaption></figure>
     <div>
       <h3>Super Inggo at ang Super Tropa</h3>
-      <dl class="facts"><dt>Creator or producer</dt><dd>Enrico C. Santos</dd><dt>Target audience</dt><dd>Children and young audiences</dd></dl>
+      <div class="tags"><span>Friendship</span><span>Courage</span><span>Family love</span><span>Perseverance</span></div>
+      <a class="media" href="https://www.youtube.com/results?search_query=Super+Inggo+at+ang+Super+Tropa" target="_blank" rel="noopener">▶ Watch clips on YouTube</a>
+      <dl class="facts"><dt>Creator</dt><dd>Enrico C. Santos</dd><dt>Target audience</dt><dd>Children and young audiences</dd></dl>
       <h4>Brief description</h4><p>The series follows Budong, a young boy who secretly becomes the superhero Super Inggo. Together with his friends, he forms the Super Tropa and experiences adventures while helping others and learning important life lessons. It is mainly intended for children and young audiences.</p>
       <h4>Values, traditions, beliefs, or social issues it reflects</h4>
       <p>The cartoon reflects the Filipino values of friendship, courage, family love, helping others, and perseverance. The character's ordinary life also represents the experiences of Filipino children, especially those who come from simple families.</p>
@@ -198,50 +205,44 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
     </div>
   </article>
 
-  <!-- 3C. CARTOON 2 card -->
   <article class="profile">
-    <figure><img class="pic" src="Images/captainbarbell.jpg" alt="Captain Barbell" data-label="Click to add a picture of Cartoon 2"><figcaption>Source: [www.redbubble.com]</figcaption></figure>
+    <figure><img class="pic" loading="lazy" src="Images/captainbarbell.jpg" alt="Captain Barbell" data-label="Click to add a picture of Cartoon 2"><figcaption>Source: www.redbubble.com</figcaption></figure>
     <div>
       <h3>Captain Barbell</h3>
-      <dl class="facts"><dt>Creator or producer</dt><dd>Mars Ravelo</dd><dt>Target audience</dt><dd>Children, teenagers, and general audiences</dd></dl>
+      <div class="tags"><span>Courage</span><span>Kindness</span><span>Responsibility</span><span>Ordinary hero</span></div>
+      <a class="media" href="https://www.youtube.com/results?search_query=Captain+Barbell+Mars+Ravelo" target="_blank" rel="noopener">▶ Watch clips on YouTube</a>
+      <dl class="facts"><dt>Creator</dt><dd>Mars Ravelo</dd><dt>Target audience</dt><dd>Children, teenagers, and general audiences</dd></dl>
       <h4>Brief description</h4><p>Captain Barbell is a Filipino superhero about a weak and ordinary man named Teng who gains extraordinary strength after using a magical barbell. He uses his powers to protect people, fight criminals, and help those in need. The character is intended for children, teenagers, and general audiences.</p>
       <h4>Values, traditions, beliefs, or social issues it reflects</h4>
       <p>Captain Barbell reflects Filipino values such as courage, kindness, perseverance, helping others, and standing up for what is right. His ordinary identity represents people who experience difficulties in life, while his transformation shows that even someone who appears weak can become strong and make a difference.</p>
       <p>The character also reflects the Filipino belief that heroes should protect the innocent and help people who cannot defend themselves. His stories often show the importance of using strength responsibly instead of abusing power. Captain Barbell can inspire children to be brave, helpful, and responsible. His stories teach them that being a hero is not only about physical strength but also about having a good heart, helping others, and making the right decisions.</p>
-      <div class="insight"><h4>My personal insight</h4><p>For me, Captain Barbell is a meaningful Filipino superhero because he shows that a person's weaknesses do not define their worth. I like his character because he uses his strength to protect others instead of selfishly using it for himself. His story reminds me that real strength comes from courage, kindness, and the willingness to help people. I believe Filipino superheroes like Captain Barbell help preserve our popular culture because they represent Filipino creativity and values while inspiring younger generations.</p></div>
+      <div class="insight"><h4>My personal insight</h4><p>For me, Captain Barbell is a meaningful Filipino superhero because he shows that a person's weaknesses do not define their worth. I like his character because he uses his strength to protect others instead of selfishly using it for himself. His story reminds me that real strength comes from courage, kindness, and the willingness to help people.</p><p>I believe Filipino superheroes like Captain Barbell help preserve our popular culture because they represent Filipino creativity and values while inspiring younger generations.</p></div>
     </div>
   </article>
 
-  <!-- 3D. How cartoons influence children -->
   <h3>How cartoons influence children</h3>
   <p>Cartoons shape how children think and act because children watch them often and copy what they see. When a hero like Super Inggo helps his friends or Captain Barbell protects people who cannot defend themselves, children learn that kindness, courage, and teamwork are admired. They may copy these behaviors by sharing, helping classmates, or standing up for someone who is being bullied.</p>
   <p>Cartoons also shape perceptions. Children see Filipino homes, neighborhoods, language, and family life on screen, so they begin to understand what is "normal" in Filipino culture. Characters like Teng and Narda, who are ordinary people before they become heroes, teach children that a person's worth is not based on wealth or strength. At the same time, cartoons can have negative effects if they show too much violence or stereotypes, so children need guidance from parents and teachers.</p>
 
-  <!-- 3E. Reflection box for Part 1 -->
   <div class="reflection">
     <h3>My insight: preserving, promoting, or changing culture</h3>
     <p>I believe Filipino cartoons do all three. They <strong>preserve</strong> culture by keeping old stories and values alive, like Captain Barbell, which is still retold today for new generations. They <strong>promote</strong> culture by showing Filipino language, family life, and heroes to children and to audiences around the world. They also <strong>change</strong> culture because new versions mix modern technology, global superhero styles, and current social issues with Filipino stories. This is hybridity: local characters shaped by global trends. From my own experience, these heroes taught me that being kind and brave matters more than being powerful.</p>
   </div>
 </section>
 
-
-<!-- ==========================================================================
-     HTML PART 4: PART 2 OF THE ASSESSMENT - SINGERS AND DANCERS
-     ========================================================================== -->
+<!-- HTML PART 4: PART 2 - SINGERS AND DANCERS -->
 <section id="part2">
-
-  <!-- 4A. Section heading and tip -->
   <div class="part-head">
-    <h2>Name your singers and dancers</h2>
-    <p>One Filipino performer, one foreign performer, and what each says about popular culture and about me.</p>
+    <h2>My singers</h2>
+    <p>One Filipino band, one global star, and how music crosses borders.</p>
   </div>
-  <div class="tip"><b>What earns points:</b> give specific songs or performances, and explain how each foreign element appears in the work, not just that it exists.</div>
 
-  <!-- 4B. FILIPINO PERFORMER card -->
   <article class="profile">
-    <figure><img class="pic" src="Images/ben&ben.jpg" alt="Ben&amp;Ben" data-label="Click to add a picture of your Filipino performer"><figcaption>Source: [manilastandard.net]</figcaption></figure>
+    <figure><img class="pic" loading="lazy" src="Images/ben%26ben.jpg" alt="Ben&amp;Ben" data-label="Click to add a picture of your Filipino performer"><figcaption>Source: manilastandard.net</figcaption></figure>
     <div>
       <h3>Ben&amp;Ben</h3>
+      <div class="tags"><span>Folk-pop</span><span>Manila</span><span>Nine-piece band</span><span>Hybridity</span></div>
+      <a class="media" href="https://www.youtube.com/results?search_query=Ben%26Ben+Leaves" target="_blank" rel="noopener">▶ Listen: “Leaves” on YouTube</a>
 
       <h4>Background</h4>
       <p>Ben&amp;Ben is a Filipino folk-pop band formed in Manila in the mid-2010s and led by the twin brothers Paolo and Miguel Benjamin. It is a large band of around nine members, with guitars, keys, bass, drums, percussion, violin, and horns. They became widely known through streaming platforms and social media, especially with songs like "Kathang Isip" and "Araw-Araw." Their debut album, <em>Limasawa Street</em>, brought them to a national audience, and they have since become one of the most popular bands in the Philippines. They are known for heartfelt songs about love, family, and hope, and for their energetic live concerts.</p>
@@ -263,6 +264,8 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
         <li>In short, the foreign style is the method, while the message and story stay Filipino. This is hybridity: global sounds blended with local meaning.</li>
       </ul>
 
+      <div class="formula" role="img" aria-label="Global folk-pop sound plus Filipino language and stories equals hybridity"><div class="box g"><b>Global sound</b><small>folk-pop, harmonies, stage lighting</small></div><div class="op">+</div><div class="box f"><b>Filipino heart</b><small>language, family, hope</small></div><div class="op">=</div><div class="box h"><b>Hybridity</b><small>the sound of Ben&amp;Ben</small></div></div>
+
       <h4>How they keep Filipino identity</h4>
       <ul class="bullets">
         <li><strong>Language:</strong> Many of their songs are in Filipino, and mixing Filipino and English reflects how many Filipinos actually speak.</li>
@@ -272,15 +275,21 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
         <li><strong>Pride in local music:</strong> Their success shows that Filipino bands can reach a wide audience while keeping their own voice.</li>
       </ul>
 
-      <div class="insight"><h4>My personal insight</h4><p>[What Ben&amp;Ben means to you: when you first heard them, which song you remember, and how it made you feel about Filipino music today.]</p></div>
+      <div class="insight"><h4>My personal insight</h4>
+        <p>When I first heard "Leaves" by Ben&amp;Ben, I was feeling hurt and confused about a situation with someone I cared about. The song is slow and gentle, and the words are simple, but they stayed in my mind. At first, I thought it was only a sad love song. But the more I listened, the more I understood that it is about forgiveness, patience, and giving love a second chance. It does not say that pain disappears quickly. It says that healing is slow, but it is possible, just like leaves that fall in a hard season and grow back again later.</p>
+        <p>This message touched me because I used to think that when someone hurts you, the only choice is to stay angry or to walk away. The song showed me a third choice, which is to forgive and to start again with a stronger heart. Forgiving does not mean forgetting what happened or saying that the pain was not real. It also reminded me that I make mistakes too, and that I want others to forgive me. It means choosing peace instead of carrying anger for a long time.</p>
+        <p>After listening to the song many times, I tried to be more patient with people, and I tried to talk about my feelings instead of keeping them inside. It was not easy, but it made my relationships calmer and more honest. I also felt proud that a Filipino band wrote a song with such a deep message.</p>
+        <p>Later, I learned that Korean artists also loved "Leaves," and that the band even made a new version with Young K of Day6. That showed me that Filipino music can touch people in other countries too, and that honest words do not need borders. Because of "Leaves," my idea of strength changed. Before, I thought being strong meant never getting hurt. Now I know that being strong means choosing to heal, to forgive, and to hope again. Whenever I feel sad or disappointed, I remember the song and tell myself that hard seasons do not last forever, and better days will come.</p>
+      </div>
     </div>
   </article>
 
-  <!-- 4C. FOREIGN PERFORMER card -->
   <article class="profile">
-    <figure><img class="pic" src="Images/brunomars.jpg" alt="Images/brunomars.jpg" data-label="Click to add a picture of your foreign performer"><figcaption>Source: [www.cnnbrasil.com.br]</figcaption></figure>
+    <figure><img class="pic" loading="lazy" src="Images/brunomars.jpg" alt="Bruno Mars performing" data-label="Click to add a picture of your foreign performer"><figcaption>Source: www.cnnbrasil.com.br</figcaption></figure>
     <div>
       <h3>Bruno Mars</h3>
+      <div class="tags"><span>Pop</span><span>Funk and soul</span><span>Hawaii</span><span>Showmanship</span></div>
+      <a class="media" href="https://www.youtube.com/results?search_query=Bruno+Mars+Talking+to+the+Moon" target="_blank" rel="noopener">▶ Listen: “Talking to the Moon” on YouTube</a>
 
       <h4>Background</h4>
       <p>Bruno Mars is an American singer-songwriter, producer, and performer, born in Hawaii as Peter Hernandez. He grew up in a musical family and began performing as a child. He became widely known in the 2010s with hits like "Just the Way You Are" and "Uptown Funk." Many Filipinos also know that his mother has Filipino roots.</p>
@@ -305,58 +314,63 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
       <h4>Songs and performances as evidence</h4>
       <p>"Just the Way You Are" (self-acceptance), "When I Was Your Man" (learning from mistakes), "Uptown Funk" and "24K Magic" (joy, confidence, and showmanship), and "That's What I Like" (love and celebration).</p>
 
-      <div class="insight"><h4>My personal insight</h4><p>[A moment, song, or lesson that changed how you think. Example: a song you heard during a hard time and what you learned from it.]</p></div>
+      <div class="insight"><h4>My personal insight</h4>
+        <p>When I heard "Talking to the Moon" by Bruno Mars, I was feeling very lonely. It was late at night, everything was quiet, and I had many things on my mind. I felt tired and I did not know who to talk to. The song is about a person who stays awake at night, misses someone, and speaks to the moon because no one else is there to listen. At first, I thought the song was only sad, but the more I listened, the more I understood it.</p>
+        <p>I also had times when I wanted to share my problems but kept them to myself. I did not want to bother my family or friends, and I did not want to look weak. Hearing a famous singer sing about the same feeling made me realize that I was not the only one who felt alone.</p>
+        <p>The song taught me that loneliness is a normal part of life, and that everyone feels it sometimes, even people who look happy and successful. It also showed me that feelings need to go somewhere. The singer talks to the moon, but I learned that I should talk to real people, like my family, my friends, or someone I trust, because keeping everything inside only makes the pain heavier.</p>
+        <p>After that night, I tried to change. I became more honest about how I felt, and when I was sad or stressed, I told someone instead of staying quiet. It was not easy at first, but it made me feel lighter.</p>
+      </div>
     </div>
   </article>
 
-  <!-- 4D. Reflection box for Part 2 -->
   <div class="reflection">
     <h3>My reflection: Filipino and foreign performers in popular culture</h3>
     <p>Filipino performers like Ben&amp;Ben keep our language, stories, and values alive in popular culture, so listeners can see themselves in the music. Foreign performers like Bruno Mars bring new sounds, styles, and messages that Filipino fans enjoy and learn from. Together they show how popular culture grows: global styles shape how music sounds and looks, while Filipino artists give those styles local meaning. For me, Ben&amp;Ben feels close to home, while Bruno Mars widens how I see music and life. [Add one example from your own experience.]</p>
   </div>
 </section>
 
-
-<!-- ==========================================================================
-     HTML PART 5: PART 3 OF THE ASSESSMENT - PANABO CITY EXPERIENCE ECONOMY
-     Replace the two examples with places you have actually visited if you prefer.
-     ========================================================================== -->
+<!-- HTML PART 5: PART 3 - PANABO CITY EXPERIENCE ECONOMY -->
 <section id="part3">
-
-  <!-- 5A. Section heading and tip -->
   <div class="part-head">
     <h2>Critiquing Panabo City's experience economy</h2>
-    <p>Two local examples, read through Marxism and Functionalism.</p>
+    <p>Two local experiences, read through Marxist and functionalist lenses.</p>
   </div>
-  <div class="tip"><b>What earns points:</b> use the same two examples in both lenses, and take a clear position in your final assessment.</div>
 
-  <!-- 5B. EXAMPLE 1 (establishment, event, or activity) -->
+  <h3>From bananas to experiences</h3>
+  <div class="ladder"><div class="s1"><b>1. Grow</b><small>Raw bananas are sold as a commodity.</small></div><div class="s2"><b>2. Pack</b><small>Packed bananas are sold as goods.</small></div><div class="s3"><b>3. Serve</b><small>Farm tours and food are sold as services.</small></div><div class="s4"><b>4. Experience</b><small>Agriya and the Binulig Festival sell memories.</small></div></div>
+  <p class="cap">Idea adapted from Pine and Gilmore's progression of economic value (see References).</p>
+
   <article class="profile">
-    <figure><img class="pic" src="Images/agriya.jpg" alt="Agriya Nature + Entertainment" data-label="Click to add a photo of Agriya Nature + Entertainment"><figcaption>Source: [www.youtube.com]</figcaption></figure>
+    <figure><img class="pic" loading="lazy" src="Images/agriya.jpg" alt="Agriya Nature + Entertainment" data-label="Click to add a photo of Agriya Nature + Entertainment"><figcaption>Source: www.youtube.com</figcaption></figure>
     <div>
       <h3>Agriya Nature + Entertainment</h3>
+      <div class="tags"><span>Agri-township</span><span>Banana Walk</span><span>Nature</span><span>Entertainment</span></div>
+      <a class="media" href="https://www.youtube.com/results?search_query=Agriya+Nature+Entertainment+Panabo" target="_blank" rel="noopener">▶ Watch Agriya on YouTube</a>
       <h4>Description</h4><p>Agriya is an agri-township in Panabo City, Davao del Norte, that combines farm and nature attractions with entertainment. It is part of the city's effort to turn the "Banana Capital of the Philippines" into a place visitors can enjoy, not just a place that grows bananas.</p>
       <h4>The experience it offers</h4><p>Instead of selling only a product, Agriya sells an experience. Visitors can take part in activities such as a Banana Walk, where they get close to banana farming, and enjoy nature and entertainment in one place. The visit becomes memorable and shareable, which is the idea of the experience economy.</p>
-      <div class="insight"><h4>My personal insight</h4><p>[Your own visit or experience there, or what you think about it if you have not visited.]</p></div>
+      <div class="insight"><h4>My personal insight</h4><p>I have not visited Agriya yet, so my view comes from the photos, videos, and information I read about it. Even so, it taught me something about my own city's region. For a long time, Panabo has been known as the "Banana Capital of the Philippines," and I always thought of bananas as a product that is grown, packed, and shipped away. Agriya shows another idea: the farm itself can become the attraction. Instead of only selling bananas, it invites people to walk through the farm, enjoy nature, and have fun in one place. I think this is a smart way to attract visitors, because people today look for experiences they can enjoy with family and share with friends.</p>
+<p>What I like most is that an activity like the Banana Walk lets visitors see where their food comes from. Many people eat bananas every day without thinking about the farmers who plant, care for, and harvest them. When visitors see the farm up close, they may start to respect that work more. I also think this can make local people proud, because something from their own land is now attracting visitors from other places.</p>
+<p>At the same time, I have questions that come from what we studied. A visit has costs, such as entrance, food, transport, and souvenirs, so a family with a small income may not be able to go as often as others. Because Agriya is a private attraction, I also wonder how much of the profit goes to owners and investors compared with the workers and small vendors who help it run. This is where the Marxist view makes sense to me. But the functionalist view also makes sense, because Agriya creates jobs, brings tourists, and gives the city a stronger image.</p>
+<p>For me, Agriya is a good step for Panabo's economy, but it is best when the benefits are shared. I believe it should give fair pay to its workers, buy from local farmers and vendors, and offer lower-cost or special days so more families can enjoy it. I hope to visit one day, and when I do, I want to see not only the attractions but also who is working there and who is able to come.</p></div>
     </div>
   </article>
 
-  <!-- 5C. EXAMPLE 2 -->
   <article class="profile">
-    <figure><img class="pic" src="Images/binulig.jpg" alt="Binulig Festival" data-label="Click to add a photo of the Binulig Festival"><figcaption>Source: [jontotheworld.com]</figcaption></figure>
+    <figure><img class="pic" loading="lazy" src="Images/binulig.jpg" alt="Binulig Festival" data-label="Click to add a photo of the Binulig Festival"><figcaption>Source: jontotheworld.com</figcaption></figure>
     <div>
       <h3>Binulig Festival</h3>
+      <div class="tags"><span>Annual</span><span>Harvest</span><span>Community</span><span>Food and dance</span></div>
+      <a class="media" href="https://www.youtube.com/results?search_query=Binulig+Festival+Panabo" target="_blank" rel="noopener">▶ Watch the festival on YouTube</a>
       <h4>Description</h4><p>The Binulig Festival is an annual festival in Panabo City that celebrates the city's harvest. It honors the hard work of its people, its culture, and its abundant produce, with community activities, performances, and food.</p>
       <h4>The experience it offers</h4><p>The festival sells a shared experience: street events, local food, dancing, and community pride. Visitors and residents do more than shop. They join a celebration that tells the story of Panabo's farming identity, which draws crowds and spending to local businesses.</p>
-      <div class="insight"><h4>My personal insight</h4><p>[Your own experience at the festival, or what you saw or heard about it.]</p></div>
+      <div class="insight"><h4>My personal insight</h4><p>I have not attended the Binulig Festival in person, so my view comes from what I have read, seen online, and heard about it. Even from that, I can see why it matters to Panabo City. It is an annual celebration of the harvest, and it honors the hard work of the people who live and work in the city. To me, this makes the festival different from an attraction that is built only to earn money. It comes from the community's own story, which is farming, produce, and pride in what the land gives them.</p>
+<p>What I like most is that the festival is shared. Street events, performances, dancing, and local food bring families, schools, vendors, and neighbors together in one place. This is a kind of experience that is not only about buying something. People take part, celebrate, and feel that they belong to the same community. I think this also helps younger people understand Panabo's farming identity, because they see it in music, food, and celebration and not only in textbooks.</p>
+<p>At the same time, what we studied makes me ask who benefits the most. The festival brings crowds and spending, which helps food sellers, small vendors, farmers, drivers, and performers earn income. That supports the functionalist view that these events keep the local economy active and strengthen community life. But from a Marxist view, I also wonder whether large sponsors and bigger businesses get more publicity and profit than the small vendors who work long hours during the event. A festival about hard-working people should not forget to benefit them fairly.</p>
+<p>For me, the Binulig Festival is at its best when ordinary people can join and feel that the celebration belongs to them. I think the city should keep community activities free or low-cost, give small vendors and local farmers a fair place, and make sure the people who made the harvest possible are recognized. I hope to attend one day, and when I do, I want to see not only the fun but also who is celebrated and who gets to take part.</p></div>
     </div>
   </article>
-  
 
-  <!-- 5D. TWO LENSES: Marxist (left) and Functionalist (right) -->
   <div class="split">
-
-    <!-- 5D-1. MARXIST PERSPECTIVE -->
     <div class="lens">
       <h3>Marxist perspective</h3>
       <ul>
@@ -367,7 +381,6 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
       </ul>
     </div>
 
-    <!-- 5D-2. FUNCTIONALIST PERSPECTIVE -->
     <div class="lens func">
       <h3>Functionalist perspective</h3>
       <ul>
@@ -379,7 +392,6 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
     </div>
   </div>
 
-  <!-- 5E. COMPARISON TABLE: Marxism vs Functionalism -->
   <h3>Comparing the two perspectives</h3>
   <div class="table-wrap"><table class="compare">
     <thead><tr><th>Question</th><th>Marxism</th><th>Functionalism</th></tr></thead>
@@ -390,18 +402,13 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
     </tbody>
   </table></div>
 
-  <!-- 5F. CRITICAL ASSESSMENT (your final position) -->
   <div class="reflection">
     <h3>My critical assessment</h3>
     <p>In my view, the experience economy in Panabo City benefits the community, but not equally. Functionalism is right that places like Agriya and events like the Binulig Festival create jobs, bring visitors, and strengthen community pride. However, Marxism shows that most of the profit and control stay with owners and investors, while workers and low-income families receive smaller shares and may not afford the experiences. To benefit the whole community, the city should keep community events free or low-cost, support small local vendors and farmers, and make sure workers receive fair wages. [Add one sentence about what you personally saw or experienced to support your position.]</p>
   </div>
 </section>
 
-
-<!-- ==========================================================================
-     HTML PART 6: REFERENCES
-     Check every link, add the date you accessed it, and follow the format your instructor requires.
-     ========================================================================== -->
+<!-- HTML PART 6: REFERENCES -->
 <section id="refs" class="refs">
   <div class="part-head"><h2>References</h2></div>
   <ol>
@@ -411,45 +418,31 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
     <li>Wikipedia. (n.d.). <em>Panabo</em>. https://en.wikipedia.org/wiki/Panabo</li>
     <li>Wikipedia. (n.d.). <em>Super Inggo at ang Super Tropa</em>. https://en.wikipedia.org/wiki/Super_Inggo_at_ang_Super_Tropa</li>
     <li>Wikipedia. (n.d.). <em>Ben&amp;Ben</em>. https://en.wikipedia.org/wiki/Ben%26Ben</li>
-    <li>Wikipedia. (n.d.). <em>Bruno Mars</em>. https://en.wikipedia.org/wiki/Bruno_Mars </li>
+    <li>Wikipedia. (n.d.). <em>Bruno Mars</em>. https://en.wikipedia.org/wiki/Bruno_Mars</li>
+    <li>Pine, B. J., II, &amp; Gilmore, J. H. (1998). Welcome to the experience economy. <em>Harvard Business Review, 76</em>(4), 97–105.</li>
   </ol>
-
-<!-- ==========================================================================
-     HTML PART 7: RUBRIC SELF-CHECK (not printed, not graded)
-     ========================================================================== -->
+</section>
 
 </main>
 
+<!-- HTML PART 8: FOOTER -->
+<footer><p>Javed Daganda · GE Elect 3 · BSIS-3A · Instructor: Myrelle Joy Dabalos Olita</p></footer>
 
-<!-- ==========================================================================
-     HTML PART 8: FOOTER
-     ========================================================================== -->
-
-
-<!-- ==========================================================================
-     HTML PART 9: BOTTOM TOOL BAR (progress counter, Save as PDF, Download)
-     ========================================================================== -->
+<!-- HTML PART 9: BOTTOM TOOL BAR -->
+<a class="top" href="#" aria-label="Back to top">↑ Top</a>
 <div class="tools" role="region" aria-label="Portfolio tools">
   <span id="count">Checking progress…</span>
   <span id="saved" aria-live="polite" style="color:#4a5578"></span>
   <div class="bar" aria-hidden="true"><i id="fill"></i></div>
 </div>
 
-<!-- Hidden file picker used when you click a gray picture box -->
 <input type="file" id="picker" accept="image/*" hidden>
 
-
 <script>
-/* ==========================================================================
-   JAVASCRIPT (makes the page editable and the buttons work)
-   You do not need to change anything below.
-   ========================================================================== */
 (function(){
 
-  /* ---- JS PART 0: AUTOSAVE (keeps your text and pictures after you refresh) ----
-     Everything is saved inside your browser (IndexedDB) on this device.
-     Change VERSION only if you replace this file with a new design. */
-  var VERSION='v1', KEY='portfolio:'+location.pathname+':'+VERSION;
+  /* JS PART 0: AUTOSAVE (IndexedDB, this device only) */
+  var VERSION='v3', KEY='portfolio:'+location.pathname+':'+VERSION;
   var DBNAME='portfolio-autosave', STORE='state', saveTimer=null, restoring=true;
   function openDB(){
     return new Promise(function(res,rej){
@@ -467,33 +460,28 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
   function hashStr(t){var h=5381,i;for(i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))|0;}return String(h);}
   function part(sel){var el=document.querySelector(sel);return el?el.innerHTML:'';}
   function setPart(sel,html){var el=document.querySelector(sel);if(el&&typeof html==='string')el.innerHTML=html;}
-  /* BASE identifies the file as you wrote it. If you edit the code, BASE changes and old saved
-     data is ignored, so your code changes always show up. */
   var BASE=null;
-  function snapshot(){
-    document.querySelectorAll('.check input').forEach(function(c){c.checked?c.setAttribute('checked',''):c.removeAttribute('checked');});
-    return {base:BASE,meta:part('.hero .meta'),main:part('main'),footer:part('footer')};
-  }
+  function snapshot(){return {base:BASE,meta:part('.hero .meta'),main:part('main'),footer:part('footer')};}
   function saveNow(){
     if(restoring)return;
-    dbSet(snapshot()).then(function(){setSaved('Saved ✓');}).catch(function(){setSaved('Could not autosave. Use "Download my work".');});
+    dbSet(snapshot()).then(function(){setSaved('Saved ✓');}).catch(function(){setSaved('Could not autosave.');});
   }
   function saveSoon(){if(restoring)return;setSaved('Saving…');clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,400);}
   function restore(){
     return dbGet().then(function(d){
       if(!d)return;
-      if(d.base!==BASE){return dbDel();}   /* the file was edited: ignore old saved copy */
+      if(d.base!==BASE){return dbDel();}
       setPart('.hero .meta',d.meta);
       setPart('main',d.main);
       setPart('footer',d.footer);
     }).catch(function(){});
   }
 
-  /* ---- JS PART 1: Make text editable and count what is still unfilled ---- */
-  var EDIT='main p, main li, main td, main figcaption, main dd, .profile h3, .hero .meta, .hint';
+  /* JS PART 1: Editable text and progress count */
+  var EDIT='main p, main li, main td, main figcaption, main dd, .profile h3, .hero .meta, .hint, footer p';
   function makeEditable(root){
     root.querySelectorAll(EDIT).forEach(function(el){
-      if(el.closest('.check')||el.classList.contains('hint'))return;
+      if(el.classList.contains('hint'))return;
       el.setAttribute('contenteditable','true');
       el.setAttribute('spellcheck','true');
     });
@@ -509,9 +497,9 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
   makeEditable(document);
   update();
   BASE=hashStr(part('.hero .meta')+'|'+part('main')+'|'+part('footer'));
-  restore().then(function(){makeEditable(document);update();restoring=false;setSaved('');probeFiles();});
+  restore().then(function(){makeEditable(document);update();restoring=false;setSaved('');probeFiles();initReveal();});
 
-  /* ---- JS PART 2: Select the [placeholder] text on click so typing replaces it ---- */
+  /* JS PART 2: Select [placeholder] text on click */
   document.addEventListener('focusin',function(e){
     var t=e.target;
     if(t.hasAttribute&&t.hasAttribute('contenteditable')&&/^\[[^\]]*\]$/.test(t.textContent.trim())){
@@ -520,16 +508,12 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
     }
   });
   document.addEventListener('input',function(){update();saveSoon();});
-  document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('.check'))saveSoon();});
 
-  /* ---- JS PART 3: Add pictures (click a gray box or an existing picture) ----
-     Pictures are shrunk to a web-friendly size so they save quickly. */
+  /* JS PART 3: Add or replace pictures */
   var picker=document.getElementById('picker'),target=null;
   document.addEventListener('click',function(e){
     var t=e.target.closest('.ph, .pic');
-    if(t){target=t;picker.click();return;}
-    var btn=e.target.closest('.add');
-    if(btn)addCard(btn);
+    if(t){target=t;picker.click();}
   });
   document.addEventListener('keydown',function(e){
     if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ph')){e.preventDefault();target=e.target;picker.click();}
@@ -559,10 +543,7 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
     rd.readAsDataURL(f);
   });
 
-
-  /* ---- JS PART 3B: Pictures from the img folder.
-     <img src="img/..."> shows the file if it exists. If the file is missing, a gray box
-     appears instead (and turns back into the picture once the file is added). ---- */
+  /* JS PART 3B: Missing image files become gray boxes, and return when the file exists */
   function boxFor(img){
     var d=document.createElement('div');
     d.className='ph';d.setAttribute('role','button');d.tabIndex=0;
@@ -591,31 +572,25 @@ footer{margin-top:4rem;padding:2rem 5vw;background:var(--leaf-dark);color:#c7d3f
     });
   }
 
-  /* ---- JS PART 4: "+ Add another example" button (copies the last card) ---- */
-  function addCard(btn){
-    var cards=btn.parentElement.querySelectorAll('.profile');
-    var clone=cards[cards.length-1].cloneNode(true);
-    var img=clone.querySelector('.pic');
-    if(img){var ph=document.createElement('div');ph.className='ph';ph.setAttribute('role','button');ph.tabIndex=0;ph.textContent='Click to add a picture';img.replaceWith(ph);}
-    clone.querySelectorAll('[contenteditable]').forEach(function(el){el.textContent='[Write here]';});
-    btn.before(clone);update();saveNow();
+  /* JS PART 4: Highlight the current section in the menu */
+  var links=document.querySelectorAll('.nav a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting)links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id);});
+    });},{rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){io.observe(s);});
   }
 
-  /* ---- JS PART 5: "Save as PDF", "Download my work", and "Start over" buttons ---- */
-  var bp=document.getElementById('print');if(bp)bp.addEventListener('click',function(){window.print();});
-  var bs=document.getElementById('save');if(bs)bs.addEventListener('click',function(){
-    document.querySelectorAll('.check input').forEach(function(c){c.checked?c.setAttribute('checked',''):c.removeAttribute('checked');});
-    var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
-    a.download='my-digital-portfolio.html';
-    document.body.appendChild(a);a.click();a.remove();
-  });
-  var br=document.getElementById('reset');if(br)br.addEventListener('click',function(){
-    if(confirm('Erase all your saved text and pictures and start over? This cannot be undone.')){
-      restoring=true;dbDel().then(function(){location.reload();});
-    }
-  });
+  /* JS PART 5: Scroll reveal */
+  var rio;
+  function initReveal(){
+    var els=document.querySelectorAll('.profile,.lens,.reflection,.ladder,.formula,.table-wrap');
+    if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(function(e){e.classList.add('in');});return;}
+    if(rio)rio.disconnect();
+    rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}});},{threshold:.08});
+    els.forEach(function(e){e.classList.add('rv');if(!e.classList.contains('in'))rio.observe(e);});
+  }
+
   window.addEventListener('pagehide',saveNow);
 })();
 </script>
