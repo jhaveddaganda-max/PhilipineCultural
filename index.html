@@ -611,7 +611,7 @@ main{counter-reset:pn cn}
     var all=[].slice.call(document.querySelectorAll('[contenteditable]'));
     var left=all.filter(function(e){return /\[[^\]]+\]/.test(e.textContent)}).length;
     var done=all.length-left;
-    document.getElementById('count').textContent = left ? left+' placeholder(s) left to fill' : 'All sections complete ✓';
+ document.getElementById('count').textContent = '';
     document.getElementById('fill').style.width=Math.round(done/Math.max(all.length,1)*100)+'%';
   }
   makeEditable(document);
